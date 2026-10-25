@@ -1,0 +1,15 @@
+# Promessas do presidente (repo c-andrey/promessaspresidente) — http://187.77.254.161:8081
+# Provisório por porta até ter domínio. O nginx do projeto entra na rede "edge" com o alias
+# "promessas" (compose.proxy.yaml de lá). Com domínio: trocar por "dominio.com.br { ... }" e ganhar HTTPS.
+http://:8081 {
+	encode zstd gzip
+	header -Server
+	reverse_proxy promessas:80 {
+		transport http {
+			dial_timeout 3s
+		}
+		# deploy recria o contêiner: segura o pedido em vez de devolver 502
+		lb_try_duration 6s
+		lb_try_interval 500ms
+	}
+}

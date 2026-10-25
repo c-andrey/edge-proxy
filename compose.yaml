@@ -19,6 +19,7 @@ services:
       - "443:443"
       - "443:443/udp"   # HTTP/3
       - "8080:8080"     # domecap (conf/sites/domecap.caddy)
+      - "8081:8081"     # promessas do presidente (conf/sites/promessas.caddy)
     volumes:
       # pasta inteira (não arquivo): o rsync troca o inode dos arquivos e um bind
       # mount de arquivo único continuaria vendo a versão antiga
