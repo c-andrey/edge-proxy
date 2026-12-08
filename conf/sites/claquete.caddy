@@ -1,0 +1,19 @@
+# Claquete — diário de cinema (repo claquete) — http://187.77.254.161:8082
+# Provisório por porta até ter domínio. A web do projeto entra na rede "edge" com o alias
+# "claquete" (compose.proxy.yaml de lá). Com domínio: trocar por "dominio.com.br { ... }" e ganhar HTTPS
+# (e tirar INSECURE_COOKIES/ajustar a Variable SITE_URL no repo do Claquete).
+http://:8082 {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy claquete:3200 {
+		transport http {
+			dial_timeout 3s
+		}
+		# deploy recria o contêiner: segura o pedido em vez de devolver 502
+		lb_try_duration 10s
+		lb_try_interval 500ms
+	}
+}

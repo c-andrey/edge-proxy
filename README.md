@@ -13,6 +13,7 @@ quebrava porque a porta 80 ficava ocupada (o cert do radar staging venceu em 23/
 | `conf/sites/ip-gamedle.caddy` | acesso provisório `http://187.77.254.161/gamedle` (noindex) |
 | `conf/sites/domecap.caddy` | `http://187.77.254.161:8080` → `domecap_nginx:80` (rede `domecap_domecap`) |
 | `conf/sites/promessas.caddy` | `http://187.77.254.161:8081` → `promessas:80` (rede `edge`, repo promessaspresidente) |
+| `conf/sites/claquete.caddy` | `http://187.77.254.161:8082` → `claquete:3200` (rede `edge`, repo claquete) |
 | `.github/workflows/deploy.yml` | valida no CI, sincroniza para `/srv/edge-proxy`, recarrega o Caddy |
 
 ## Fluxo normal (sempre pelo repo — não editar na VPS)
